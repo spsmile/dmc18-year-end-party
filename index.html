@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
+<script src="khach.js"></script>
 <script>
 // hỏi tên khách ngay từ dòng đầu, không đợi hình và video tải xong
+// tên có sẵn trong khach.js để hiện tức thì; Sheet trả lời sau thì cập nhật lại
+window.tenSan=c=>{let a=0xdeadbeef,b=0x41c6ce57;for(const x of new TextEncoder().encode(c)){a=Math.imul(a^x,2654435761)>>>0;b=Math.imul(b^x,1597334677)>>>0}
+a=Math.imul(a^a>>>16,2246822507)>>>0;b=Math.imul(b^b>>>16,3266489909)>>>0;const h=n=>n.toString(16).padStart(8,'0'),k=window.KHACH?.[h(a)+h(b)];return k?{name:k[0],title:k[1]}:null};
 window.hoiKhach=c=>fetch(EVENT.endpoint+'?code='+encodeURIComponent(c)).then(r=>r.json());
 {const c=location.hash.slice(1).toLowerCase();if(EVENT.endpoint&&/^[a-z0-9-]{3,80}$/.test(c)){window.som={c,p:hoiKhach(c)};som.p.catch(()=>{})}}
 </script>
@@ -202,7 +206,7 @@ async function load(){
   $('form').reset();$('cnt').hidden=false;setN(1);
   if(demo)guest={name:'Ông Nguyễn Văn A',title:'Tổng Giám đốc Công ty CP Khách Mẫu'};
   // khách mở lại link trên cùng máy: hiện tên đã lưu ngay, rồi vẫn hỏi Sheet để cập nhật
-  if(!demo&&code)guest=nho.doc(code); cho=!demo&&!!code&&!guest;
+  if(!demo&&code){const san=tenSan(code),cu=nho.doc(code);guest=san||cu?{...san,...cu}:null} cho=!demo&&!!code&&!guest;
   paint(); show('invite'); if(demo)return;
   if(!code)return say('Vui lòng mở link mời riêng đã gửi tới Quý vị để xác nhận tham dự.');
   const mine=code, s=window.som; window.som=null;
