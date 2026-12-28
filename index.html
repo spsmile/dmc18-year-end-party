@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script src="config.js"></script>
+<script>
+// hỏi tên khách ngay từ dòng đầu, không đợi hình và video tải xong
+window.hoiKhach=c=>fetch(EVENT.endpoint+'?code='+encodeURIComponent(c)).then(r=>r.json());
+{const c=location.hash.slice(1).toLowerCase();if(EVENT.endpoint&&/^[a-z0-9-]{3,80}$/.test(c)){window.som={c,p:hoiKhach(c)};som.p.catch(()=>{})}}
+</script>
 <title>Thư mời Year End Party 2026 DMC18</title>
 <meta name="claude:search" content="Thư mời điện tử Year End Party 2026 của công ty DMC18, kèm phần xác nhận tham dự (RSVP). Khách mở link riêng, thấy sẵn tên và chức danh, chọn tham dự và số người. Nền là video tòa tháp kính lúc chạng vạng với dải sáng đỏ quấn quanh, các thẻ kính mờ màu xanh navy.">
 <meta name="description" content="DMC18 trân trọng kính mời Quý vị tới dự Year End Party 2026.">
@@ -27,6 +34,9 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 button,textarea{font:inherit;color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.guest.cho{color:transparent;position:relative}.guest.cho::after{content:"";position:absolute;left:50%;top:50%;width:min(300px,64%);height:2px;margin-left:calc(min(300px,64%)/-2);border-radius:2px;background:linear-gradient(90deg,transparent,#9cc3ff,transparent);animation:cho 1.1s ease-in-out infinite alternate}@keyframes cho{from{transform:scaleX(.25);opacity:.45}to{transform:scaleX(1);opacity:1}}
+.guest.hien,.org.hien{animation:hien .5s ease-out both}@keyframes hien{from{opacity:0;transform:translateY(6px)}}
+#go:disabled{opacity:.55;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .bg{position:fixed;inset:0;overflow:hidden;background:var(--night)}
@@ -167,11 +177,11 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 </section>
 </main>
 
-<script src="config.js"></script>
 <script>
 { // ---------- Thư mời & xác nhận ----------
 const E=window.EVENT, $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
-const demo=!E.endpoint; let guest=null, code='', count=1, sending=false;
+const demo=!E.endpoint; let guest=null, code='', count=1, sending=false, cho=false;
+const nho={doc(c){try{return JSON.parse(localStorage.getItem('dmc18-khach-'+c))}catch(e){return null}},ghi(c,g){try{localStorage.setItem('dmc18-khach-'+c,JSON.stringify(g))}catch(e){}}};
 
 const show=v=>{for(const x of['invite','form','done'])$('v-'+x).hidden=x!==v;
   document.querySelector('#v-'+v+' h2')?.focus({preventScroll:true});
@@ -180,9 +190,9 @@ const say=t=>{$('state').textContent=t;$('state').hidden=!t};
 // danh sách viết IN HOA thì đổi về chữ thường có hoa đầu từ, vì chữ viết tay không đọc được khi in hoa
 const hoa=t=>t===t.toLocaleUpperCase('vi')?t.toLocaleLowerCase('vi').replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('vi')):t;
 const paint=()=>{
-  all('[data-name]').forEach(e=>e.textContent=guest?hoa(guest.name):E.defaultName);
+  all('[data-name]').forEach(e=>{const t=guest?hoa(guest.name):cho?'\u00a0':E.defaultName;e.classList.toggle('hien',!!guest&&(e.classList.contains('cho')||e.classList.contains('hien')));e.classList.toggle('cho',cho&&!guest);if(e.textContent!==t)e.textContent=t});
   all('[data-org]').forEach(e=>{e.textContent=guest?.title||'';e.hidden=!guest?.title});
-  $('go').hidden=!guest; const a=guest?.attend;
+  $('go').hidden=!guest&&!cho; $('go').disabled=!guest; const a=guest?.attend;
   $('go-t').textContent=a?'Sửa phản hồi':'Xác nhận tham dự';
   say(a==='yes'?'Quý vị đã xác nhận tham dự, '+guest.count+' người.':a==='no'?'Quý vị đã báo không thể tham dự.':'');
   if(a){$('a-yes').checked=a==='yes';$('a-no').checked=a==='no';$('cnt').hidden=a==='no';if(a==='yes')setN(+guest.count)}
@@ -191,12 +201,14 @@ async function load(){
   const c=location.hash.slice(1).toLowerCase(); code=/^[a-z0-9-]{3,80}$/.test(c)?c:''; guest=null; $('retry').hidden=true;
   $('form').reset();$('cnt').hidden=false;setN(1);
   if(demo)guest={name:'Ông Nguyễn Văn A',title:'Tổng Giám đốc Công ty CP Khách Mẫu'};
+  // khách mở lại link trên cùng máy: hiện tên đã lưu ngay, rồi vẫn hỏi Sheet để cập nhật
+  if(!demo&&code)guest=nho.doc(code); cho=!demo&&!!code&&!guest;
   paint(); show('invite'); if(demo)return;
   if(!code)return say('Vui lòng mở link mời riêng đã gửi tới Quý vị để xác nhận tham dự.');
-  const mine=code; say('Đang mở thư mời…');
-  try{const g=await(await fetch(E.endpoint+'?code='+encodeURIComponent(code))).json(); if(mine!==code)return;
-    if(g.ok){guest=g;paint()}else say('Không tìm thấy lời mời này. Vui lòng kiểm tra lại link hoặc gọi '+E.contact+'.')
-  }catch(e){if(mine===code){say('Chưa tải được lời mời.');$('retry').hidden=false}}
+  const mine=code, s=window.som; window.som=null;
+  try{const g=await(s?.c===code?s.p:hoiKhach(code)); if(mine!==code)return;
+    if(g.ok){nho.ghi(code,g);if($('v-invite').hidden)return;guest=g;cho=false;paint()}else{guest=null;cho=false;try{localStorage.removeItem('dmc18-khach-'+code)}catch(e){}paint();show('invite');say('Không tìm thấy lời mời này. Vui lòng kiểm tra lại link hoặc gọi '+E.contact+'.')}
+  }catch(e){if(mine===code&&!guest){cho=false;paint();say('Chưa tải được lời mời.');$('retry').hidden=false}}
 }
 
 // thời gian, địa điểm
@@ -235,7 +247,7 @@ $('form').onsubmit=async ev=>{
     catch(e){return fail('Chưa gửi được. Vui lòng thử lại hoặc gọi '+E.contact+'.')}
     finally{sending=false;$('send').disabled=false;$('send').textContent='Gửi xác nhận'}
   }
-  guest={...guest,attend:data.attend,count:data.count};paint();
+  guest={...guest,attend:data.attend,count:data.count};if(!demo)nho.ghi(code,guest);paint();
   $('d-title').textContent=yes?'Hẹn gặp Quý vị!':'Cảm ơn Quý vị';
   $('d-text').textContent=demo?'Bản xem thử: phản hồi này chưa được gửi đi.':yes?'DMC18 đã ghi nhận '+count+' người tham dự. Rất hân hạnh được đón tiếp.':'Rất tiếc chưa được đón tiếp Quý vị lần này. Hẹn gặp trong dịp gần nhất.';
   show('done');if(yes)window.banPhao?.(9);
