@@ -1,7 +1,7 @@
 /* ===== CHỈ CẦN SỬA FILE NÀY ===== */
 window.EVENT = {
   // Link Web App của Google Apps Script (kết thúc bằng /exec). Để trống = chế độ xem thử, không ghi nhận phản hồi.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbwo-42QlcsTVapuLqK_uqhZ4ltIakDgqyYDct31meq8c9Ds6IxzZrdsufk5r7_Jsq2Kfw/exec",
 
   // Thời gian, giờ Việt Nam
   start: "2027-01-09T09:30",
