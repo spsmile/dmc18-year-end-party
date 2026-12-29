@@ -20,7 +20,7 @@ window.hoiKhach=c=>fetch(EVENT.endpoint+'?code='+encodeURIComponent(c)).then(r=>
 <meta name="theme-color" content="#0b1446">
 <meta property="og:title" content="Thư mời Year End Party 2026 – DMC18">
 <meta property="og:description" content="Trân trọng kính mời Quý vị tới dự. Vui lòng xác nhận tham dự trong thư mời.">
-<meta property="og:image" content="https://spsmile.github.io/dmc18-year-end-party/assets/chia-se2.jpg">
+<meta property="og:image" content="https://spsmile.github.io/dmc18-year-end-party/assets/chia-se3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -52,8 +52,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 #nhac:hover{background:#1c3674}#nhac svg{width:22px}#nhac .song{display:none}#nhac[aria-pressed=true] .song{display:inline}#nhac[aria-pressed=true] .tat{display:none}
 #nhac[aria-pressed=true]::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #ff5a70;animation:lan 2s ease-out infinite}@keyframes lan{to{transform:scale(1.55);opacity:0}}
 #lua{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.brand{position:absolute;z-index:3;top:26px;left:clamp(18px,2.4vw,40px);background:#fff;padding:9px 20px;border-radius:99px;box-shadow:0 8px 30px #02081a66}
-.brand img{display:block;height:36px;width:auto}
+.brand{position:absolute;z-index:3;top:26px;left:clamp(18px,2.4vw,40px);display:flex;align-items:center;gap:18px;filter:drop-shadow(0 2px 8px #020a22b3)}
+.brand img{display:block;height:17px;width:auto}.brand img:first-child{height:36px}.brand i{width:1px;height:24px;background:#ffffff59}
 .page{position:relative;z-index:2;min-height:100svh;display:grid;align-items:center;padding:26px clamp(18px,2.6vw,48px) 26px 43.5%}
 .view{width:100%;max-width:900px;margin:auto}
 .view>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.view>:nth-child(2){animation-delay:.1s}.view>:nth-child(3){animation-delay:.2s}.view>:nth-child(4){animation-delay:.3s}
@@ -116,7 +116,7 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 @media(max-width:1024px){
 .bg{position:absolute;inset:0 0 auto;height:min(125vw,86svh)}.bg img,.bg video{object-position:50% 0}
 .bg::after{background:linear-gradient(#07132900 38%,#071329c4 66%,#071329 98%)}
-.brand{top:16px;left:16px;padding:7px 15px}.brand img{height:28px}
+.brand{top:16px;left:0;right:0;justify-content:center;gap:min(12px,3vw)}.brand img{height:min(12.5px,3.2vw)}.brand img:first-child{height:min(27px,6.9vw)}.brand i{height:18px}
 .page{display:block;padding:min(68vw,46svh) 16px 78px}
 .view{max-width:740px}#v-invite{display:flex;flex-direction:column}#v-invite .panel{order:1}h1{font-size:clamp(24px,7.5vw,58px);margin-top:4px}.tag{font-size:clamp(54px,16vw,88px)}
 
@@ -135,7 +135,7 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 <div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen3-doc.jpg"><img src="assets/nen3.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
 <canvas id="lua" aria-hidden="true"></canvas>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nhạc nền" title="Bật hoặc tắt nhạc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path class="song" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="tat" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
-<div class="brand"><img src="assets/logo-ngang.png" alt="DMC18"></div>
+<div class="brand"><img src="assets/logo-dmc18-trang.png" alt="DMC18"><i></i><img src="assets/logo-nexholdings.png" alt="Nexholdings"><i></i><img src="assets/logo-nexcon.png" alt="Nexcon"></div>
 <main class="page">
 <section class="view" id="v-invite">
   <div class="top"><p class="tag">Thư mời</p><h1>YEAR END PARTY 2026</h1><p class="slogan" id="slogan"></p></div>
