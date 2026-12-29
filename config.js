@@ -15,8 +15,8 @@ window.EVENT = {
   slogan: "Tiệc tri ân & Bứt phá hành trình mới",
   program: [
     ["09:30 – 10:00", "Đón khách & Check-in"],
-    ["10:00 – 11:30", "Tổng kết & Vinh danh"],
-    ["11:30 – 13:30", "Khai tiệc & Gala giao lưu"]
+    ["10:00 – 11:00", "Tổng kết & Vinh danh"],
+    ["11:00 – 13:30", "Khai tiệc & Gala giao lưu"]
   ],
   dresscode: "",       // để trống = không hiện
   gift: "",            // lời nhắn thêm; để trống = không hiện
