@@ -90,5 +90,9 @@ window.KHACH={
 "bab6179689dcd5aa": [
 "Nguyễn Thị Phương",
 "Nhân viên quèn Công ty DMC18"
+],
+"1b7b9f4e2adb5365": [
+"Ông Nghiêm Xuân Tú",
+"Tổng Giám đốc DMC18"
 ]
 };
