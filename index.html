@@ -15,12 +15,12 @@ window.hoiKhach=c=>fetch(EVENT.endpoint+'?code='+encodeURIComponent(c)).then(r=>
 {const c=location.hash.slice(1).toLowerCase();if(EVENT.endpoint&&/^[a-z0-9-]{3,80}$/.test(c)){window.som={c,p:hoiKhach(c)};som.p.catch(()=>{})}}
 </script>
 <title>Thư mời Year End Party 2026 DMC18</title>
-<meta name="claude:search" content="Thư mời điện tử Year End Party 2026 của công ty DMC18, kèm phần xác nhận tham dự (RSVP). Khách mở link riêng, thấy sẵn tên và chức danh, chọn tham dự và số người. Nền là video tòa tháp kính lúc chạng vạng với dải sáng đỏ quấn quanh, các thẻ kính mờ màu xanh navy.">
+<meta name="claude:search" content="Thư mời điện tử Year End Party 2026 của công ty DMC18, kèm phần xác nhận tham dự (RSVP). Khách mở link riêng, thấy sẵn tên và chức danh, chọn tham dự và số người. Nền là video tòa tháp đôi lúc chạng vạng với dải sáng đỏ quấn quanh, các thẻ kính mờ màu xanh navy.">
 <meta name="description" content="DMC18 trân trọng kính mời Quý vị tới dự Year End Party 2026.">
 <meta name="theme-color" content="#0b1446">
 <meta property="og:title" content="Thư mời Year End Party 2026 – DMC18">
 <meta property="og:description" content="Trân trọng kính mời Quý vị tới dự. Vui lòng xác nhận tham dự trong thư mời.">
-<meta property="og:image" content="https://spsmile.github.io/dmc18-year-end-party/assets/chia-se.jpg">
+<meta property="og:image" content="https://spsmile.github.io/dmc18-year-end-party/assets/chia-se2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -132,7 +132,7 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 </style>
 </head>
 <body>
-<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen-doc.jpg"><img src="assets/nen.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
+<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen2-doc.jpg"><img src="assets/nen2.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
 <canvas id="lua" aria-hidden="true"></canvas>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nhạc nền" title="Bật hoặc tắt nhạc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path class="song" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="tat" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
 <div class="brand"><img src="assets/logo-ngang.png" alt="DMC18"></div>
@@ -283,13 +283,13 @@ addEventListener('resize',co);co();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const f=t=>{if(t-cu>40){cu=t;ve(t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f)}
 else addEventListener('scroll',()=>ve(0),{passive:true});
 }
-{ // ---------- Pháo hoa: nổ trên bầu trời, phía sau tòa tháp ----------
+{ // ---------- Pháo hoa: nổ trên bầu trời, phía sau hai tòa tháp ----------
 const cv=document.getElementById('phao'),g=cv.getContext('2d'),nho=matchMedia('(max-width:1024px)'),R=Math.random;
-const THAP=[[620,92],[442,298],[235,1270],[207,1400],[1010,1400],[990,1270],[858,321],[689,150]]; // đường viền tháp, tọa độ trong video gốc
+const THAP=[[82,300],[150,255],[250,176],[290,161],[335,178],[459,322],[459,497],[596,497],[598,322],[655,125],[690,92],[715,95],[790,230],[895,318],[895,772],[948,772],[948,1260],[-9,1260],[-9,798],[35,710],[82,710]]; // đường viền hai tháp, tọa độ trong ảnh gốc
 const MAU=[['255,70,96','255,190,200'],['120,170,255','225,236,255'],['255,214,140','255,246,220'],['255,255,255','190,210,255'],['255,70,96','255,220,150'],['120,170,255','255,120,140']];
 let W,H,D=1,thap,ten=[],hat=[],loe=[],cho=[],cu=0,ke=600,nhe=1,tb=16; // nhe: tự giảm số tia khi máy yếu
 const co=()=>{D=Math.min(1.25,devicePixelRatio||1);const q=cv.getBoundingClientRect(),m=nho.matches,w=m?864:1920;W=q.width;H=q.height;cv.width=W*D;cv.height=H*D;
-  const s=Math.max(W/w,H/1080),k=s*w/(m?1120:2256),x=m?(W-w*s)/2:0;thap=new Path2D();THAP.forEach(([a,b],i)=>thap[i?'lineTo':'moveTo'](a*k+x,b*k));thap.closePath()};
+  const s=Math.max(W/w,H/1080),k=s*(m?.911:.9),x=m?(W-w*s)/2:0;thap=new Path2D();THAP.forEach(([a,b],i)=>thap[i?'lineTo':'moveTo'](a*k+x,b*k));thap.closePath()};
 const phong=()=>{const m=nho.matches,u=R(),x=m?(u<.5?.04+R()*.24:.72+R()*.24):u<.36?.03+R()*.17:u<.68?.36+R()*.12:u<.76?.2+R()*.12:.56+R()*.4;
   ten.push({x:(x+(R()-.5)*.05)*W,y:H*(m?.72:1.02),x1:x*W,y1:H*(m?.1+R()*.26:.08+R()*.32),t:0,T:.75+R()*.35,m:MAU[R()*MAU.length|0]})};
 const no=(x,y,[a,b])=>{const c=Math.min(W*.8,H),lon=c*(.2+R()*.13),kieu=R(),n=(W<700?56:96)*nhe|0;loe.push({x,y,r:lon*1.9,t:0,m:a});
@@ -335,8 +335,8 @@ const tinh=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.conn
 // dùng ảnh động từ chính file mp4 (Safari phát được trong <img>); không được thì giữ ảnh tĩnh.
 const cham=navigator.maxTouchPoints>0||'ontouchstart' in window,ios=/iP(hone|ad|od)|iOS/.test(navigator.userAgent)||/iP(hone|ad|od)/.test(navigator.platform)||(cham&&/Apple/.test(navigator.vendor))||(cham&&/Mac/.test(navigator.platform));
 if(!ios){v.id='vid';v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.preload='none';v.tabIndex=-1;v.setAttribute('aria-hidden','true');document.querySelector('.bg picture').after(v)}
-else{if(!tinh){const im=new Image();im.alt='';im.onload=()=>document.querySelector('.bg picture').after(im);im.src='assets/'+(nho.matches?'thap-dong-doc':'thap-dong')+'.mp4'}}
-const nap=()=>{v.classList.remove('on');v.src='assets/'+(nho.matches?'thap-dong-doc':'thap-dong')+'.mp4';v.play().catch(()=>{})};
+else{if(!tinh){const im=new Image();im.alt='';im.onload=()=>document.querySelector('.bg picture').after(im);im.src='assets/'+(nho.matches?'thap-doi-doc':'thap-doi')+'.mp4'}}
+const nap=()=>{v.classList.remove('on');v.src='assets/'+(nho.matches?'thap-doi-doc':'thap-doi')+'.mp4';v.play().catch(()=>{})};
 if(!tinh&&!ios){v.muted=true;v.onplaying=()=>v.classList.add('on');nho.addEventListener('change',nap);
   if(document.readyState==='complete')nap();else addEventListener('load',nap);
   // cứ 4 giây soi một lần: video đen hoặc đứng hình thì hiện lại ảnh tĩnh và nạp lại (tối đa 5 lần)
