@@ -94,5 +94,30 @@ window.KHACH={
 "1b7b9f4e2adb5365": [
 "Ông Nghiêm Xuân Tú",
 "Tổng Giám đốc DMC18"
+],
+"e5a1e9b4e5751a2e": [
+"Bà Bùi Thị Phượng",
+"",
+"nex"
+],
+"4d8ae18749bba3d1": [
+"Ông Đào Việt Anh",
+"Tổng Giám đốc EIC",
+"nex"
+],
+"ea1808e324883c9b": [
+"Ông Đặng Quý Dương",
+"Chủ tịch EIC",
+"nex"
+],
+"4382b267b899cdb5": [
+"Bà Hồ Thị Hồng Nhung",
+"",
+"nex"
+],
+"5abb9deaabf948e1": [
+"Bà Trịnh Vũ Hồng Duyên",
+"",
+"nex"
 ]
 };

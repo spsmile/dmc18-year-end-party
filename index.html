@@ -10,7 +10,9 @@
 // hỏi tên khách ngay từ dòng đầu, không đợi hình và video tải xong
 // tên có sẵn trong khach.js để hiện tức thì; Sheet trả lời sau thì cập nhật lại
 window.tenSan=c=>{let a=0xdeadbeef,b=0x41c6ce57;for(const x of new TextEncoder().encode(c)){a=Math.imul(a^x,2654435761)>>>0;b=Math.imul(b^x,1597334677)>>>0}
-a=Math.imul(a^a>>>16,2246822507)>>>0;b=Math.imul(b^b>>>16,3266489909)>>>0;const h=n=>n.toString(16).padStart(8,'0'),k=window.KHACH?.[h(a)+h(b)];return k?{name:k[0],title:k[1]}:null};
+a=Math.imul(a^a>>>16,2246822507)>>>0;b=Math.imul(b^b>>>16,3266489909)>>>0;const h=n=>n.toString(16).padStart(8,'0'),k=window.KHACH?.[h(a)+h(b)];return k?{name:k[0],title:k[1],nex:k[2]==='nex'}:null};
+// khách dùng bộ logo NEXCON & NEXHOLDINGS: chuyển sang trang nex/
+if(tenSan(location.hash.slice(1).toLowerCase())?.nex)location.replace('nex/'+location.hash);
 window.hoiKhach=c=>fetch(EVENT.endpoint+'?code='+encodeURIComponent(c)).then(r=>r.json());
 {const c=location.hash.slice(1).toLowerCase();if(EVENT.endpoint&&/^[a-z0-9-]{3,80}$/.test(c)){window.som={c,p:hoiKhach(c)};som.p.catch(()=>{})}}
 </script>
