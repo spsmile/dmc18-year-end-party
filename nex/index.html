@@ -321,13 +321,16 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('res
   window.banPhao=n=>{for(let i=0;i<n;i++)cho.push(i*.22+R()*.12)};window.banPhao(3)}
 }
 if(window.EVENT.music){ // ---------- Nhạc nền: trình duyệt chỉ cho phát sau lần chạm đầu tiên ----------
-const nut=document.getElementById('nhac'),au=new Audio();au.src=window.EVENT.music;au.loop=true;au.preload='none';let muon=true,h=0;
-try{muon=localStorage.getItem('dmc18-nhac')!=='tat'}catch(e){}
+// Loa mặc định BẬT cho mọi link: thử phát ngay khi mở; trình duyệt chặn thì phát ở lần chạm, bấm phím đầu tiên bất kỳ.
+// Khách tự tắt thì chỉ tắt trong lần xem đó.
+const nut=document.getElementById('nhac'),au=new Audio();au.src=window.EVENT.music;au.loop=true;au.preload='auto';let muon=true,h=0,dangBat=false;
+const hien=()=>nut.setAttribute('aria-pressed',String(muon));
 const to=(dich,xong)=>{clearInterval(h);let k=0;h=setInterval(()=>{const d=dich-au.volume;if(Math.abs(d)<.03||++k>24){au.volume=dich;clearInterval(h);xong?.()}else au.volume+=Math.sign(d)*.025},40)};
-const bat=()=>{au.volume=0;return au.play().then(()=>{nut.setAttribute('aria-pressed','true');to(.45)}).catch(()=>{})},tat=()=>{nut.setAttribute('aria-pressed','false');to(0,()=>au.pause())};
-nut.hidden=false;nut.onclick=()=>{muon=nut.getAttribute('aria-pressed')!=='true';muon?bat():tat();try{localStorage.setItem('dmc18-nhac',muon?'bat':'tat')}catch(e){}};
-const lan1=e=>{if(nut.contains(e.target)){bo();return}if(muon&&au.paused)bat().then(()=>{if(!au.paused)bo()})},SK=['click','touchend','keydown'];
-const bo=()=>SK.forEach(k=>removeEventListener(k,lan1,true));SK.forEach(k=>addEventListener(k,lan1,true));
+const SK=['pointerup','click','touchend','keydown'],bo=()=>SK.forEach(k=>removeEventListener(k,cham,true));
+const bat=()=>{if(dangBat||!au.paused)return;dangBat=true;au.volume=0;au.play().then(()=>{bo();if(muon)to(.45);else au.pause()}).catch(()=>{}).finally(()=>{dangBat=false})};
+const cham=e=>{if(!nut.contains(e.target)&&muon)bat()};
+nut.hidden=false;hien();nut.onclick=()=>{if(muon&&au.paused)return bat();muon=!muon;hien();muon?(au.paused?bat():to(.45)):to(0,()=>au.pause())};
+SK.forEach(k=>addEventListener(k,cham,true));bat();
 let dang=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){dang=!au.paused;au.pause()}else if(dang&&muon)au.play().catch(()=>{})});
 }
 { // ---------- Video nền: ảnh tĩnh hiện trước, video thay vào khi đã chạy được ----------
