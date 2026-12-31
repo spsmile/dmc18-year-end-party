@@ -119,5 +119,20 @@ window.KHACH={
 "Bà Trịnh Vũ Hồng Duyên",
 "",
 "nex"
+],
+"4a1d9036dfe45e37": [
+"Ông Vũ Văn Thuấn",
+"",
+"nex"
+],
+"48e70357449da822": [
+"Ông Nguyễn Mạnh Điệp",
+"",
+"nex"
+],
+"7034ce4a4049abcd": [
+"Bà Nguyễn Thị Thu Phượng",
+"",
+"nex"
 ]
 };
