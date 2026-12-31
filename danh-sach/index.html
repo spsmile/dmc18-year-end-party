@@ -114,13 +114,16 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 .foot.mot{grid-template-columns:minmax(0,1fr)}.foot.mot #gift{border:0!important;margin:0!important;padding:13px 20px!important;text-align:center}
 
 /* ----- trang danh sách ----- */
+.brand.hai{display:flex;align-items:center;gap:18px;top:28px}.brand.hai img{height:clamp(21px,2.9vh,30px);margin:0}.brand.hai i{width:1px;height:30px;background:#ffffff73}
+@media(max-width:1024px){.brand.hai{justify-content:center;gap:12px;top:22px}.brand.hai img{height:min(26px,4.5vw)}.brand.hai i{height:22px}}
+#list .the{display:inline-block;margin-left:9px;padding:1px 9px;border:1px solid #a9c4f566;border-radius:99px;font-size:12.5px;font-weight:600;color:#d5def3;vertical-align:2px}
 .so{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin-top:18px}
 .so>div{padding:12px 14px;text-align:center}.so b{display:block;font-size:clamp(28px,2.7vw,42px);line-height:1.15;font-variant-numeric:tabular-nums}.so span{font-size:14px;color:#d5def3;line-height:1.3;display:block}
 .so .nhat b{color:#ffd9a0}
 .ds{margin-top:14px;padding:14px 0 6px}
 .loc{display:flex;gap:8px;padding:0 18px 12px;flex-wrap:wrap}
 .loc button{min-height:40px;padding:0 16px;border:1px solid #a9c4f566;border-radius:99px;background:#6f93d02e;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap}.loc button[aria-pressed=true]{background:#fff;color:#1d2b80}
-#list{list-style:none;margin:0;padding:0 18px;overflow:auto;max-height:calc(100svh - 400px);min-height:210px;scrollbar-width:thin;scrollbar-color:#a9c2f080 transparent}
+#list{list-style:none;margin:0;padding:0 18px;overflow:auto;max-height:calc(100svh - 432px);min-height:210px;scrollbar-width:thin;scrollbar-color:#a9c2f080 transparent}
 #list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:11px 0;border-top:1px solid #a9c2f033}
 #list .stt{color:var(--pale);font-variant-numeric:tabular-nums;font-size:14.5px}#list .ten{font-weight:700;font-size:17px}
 #list .phu{grid-column:2/-1;font-size:14.5px;color:#d5def3}#list .nhan{font-style:italic}
@@ -134,9 +137,9 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 <body>
 <div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen3-doc.jpg"><img src="assets/nen3.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
 <canvas id="lua" aria-hidden="true"></canvas>
-<div class="brand"><img src="assets/logo-dmc18-doc.png" alt="DMC18"></div>
+<div class="brand" id="brand"></div>
 <main class="page"><section class="view" id="v-invite">
-  <div class="top"><p class="tag">Year End Party</p><h1 class="ngan">DANH SÁCH THAM DỰ</h1></div>
+  <div class="top"><p class="tag">Year End Party</p><h1 class="ngan">DANH SÁCH THAM DỰ</h1><p class="slogan" id="nhom">&nbsp;</p></div>
   <div class="so" id="so" hidden>
     <div class="glass nhat"><b id="s-nguoi">0</b><span>người sẽ có mặt</span></div>
     <div class="glass"><b id="s-co">0</b><span>khách nhận lời</span></div>
@@ -151,6 +154,10 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 const $=i=>document.getElementById(i),tao=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const LOC=[['co','Tham dự'],['khong','Không dự'],['cho','Chưa phản hồi'],['het','Tất cả']];let loc='co',ds=null;
 const loai=r=>r[2]==='Có'?'co':r[2]==='Không'?'khong':'cho',dem=k=>ds.filter(r=>k==='het'||loai(r)===k).length;
+// mỗi link chỉ thấy khách của nhóm mình; logo và tên nhóm theo link
+let nhomCu='';const nhom=k=>{if(k===nhomCu)return;nhomCu=k;const b=$('brand'),anh=(f,a)=>{const i=new Image();i.src='assets/'+f;i.alt=a;return i};b.className=k==='nex'?'brand hai':'brand';
+  b.replaceChildren(...(k==='nex'?[anh('logo-nexcon.png','NEXCON'),document.createElement('i'),anh('logo-nexholdings.png','NEXHOLDINGS')]:[anh('logo-dmc18-doc.png','DMC18')]));
+  $('nhom').textContent=k==='nex'?'Khách mời của Nexus':k==='dmc'?'Khách mời của DMC18':'Khách mời của DMC18 và Nexus';document.querySelector('link[rel=icon]').href='assets/'+(k==='nex'?'icon-nex.png':'logo.png')};
 const pad=n=>String(n).padStart(2,'0'),gio=t=>{const d=new Date(t+7*36e5);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' ngày '+pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)};
 const bao=t=>{const li=tao('li','trong',t);li.style.cssText='display:block;border:0';$('list').replaceChildren(li)};
 function ve(){
@@ -158,13 +165,13 @@ function ve(){
   $('loc').replaceChildren(...LOC.map(([k,t])=>{const b=tao('button','',t+' ('+dem(k)+')');b.type='button';b.setAttribute('aria-pressed',String(k===loc));b.onclick=()=>{loc=k;ve();$('list').scrollTop=0};return b}));
   const L=ds.filter(r=>loc==='het'||loai(r)===loc);if(loc==='co'||loc==='khong')L.sort((a,b)=>b[5]-a[5]);
   if(!L.length)return bao(loc==='co'?'Chưa có khách nào xác nhận tham dự.':'Không có khách nào trong mục này.');
-  $('list').replaceChildren(...L.map((r,i)=>{const li=tao('li'),k=loai(r);li.append(tao('span','stt',i+1),tao('span','ten',r[0]),tao('span','sl'+(k==='khong'?' no':k==='cho'?' cho2':''),k==='co'?r[3]+' người':k==='khong'?'Không dự':'Chưa phản hồi'));
+  $('list').replaceChildren(...L.map((r,i)=>{const li=tao('li'),k=loai(r);li.append(tao('span','stt',i+1),(()=>{const t=tao('span','ten',r[0]);if(nhomCu==='het')t.append(tao('span','the',r[6]==='nex'?'Nexus':'DMC18'));return t})(),tao('span','sl'+(k==='khong'?' no':k==='cho'?' cho2':''),k==='co'?r[3]+' người':k==='khong'?'Không dự':'Chưa phản hồi'));
     if(r[1])li.append(tao('span','phu',r[1]));if(r[4])li.append(tao('span','phu nhan','“'+r[4]+'”'));if(r[5])li.append(tao('span','phu','Phản hồi lúc '+gio(r[5])));return li}));
 }
 async function tai(){
   const ma=location.hash.slice(1);if(!ma){ds=null;$('so').hidden=$('loc').hidden=true;return bao('Link chưa đủ. Vui lòng mở đúng link đã được gửi.')}
   try{const j=await(await fetch(EVENT.endpoint+'?ds='+encodeURIComponent(ma))).json();if(!j.ok){ds=null;$('so').hidden=$('loc').hidden=true;$('ngay').textContent='';return bao('Link không đúng. Vui lòng kiểm tra lại.')}
-    const y=$('list').scrollTop;ds=j.ds;ve();$('list').scrollTop=y;const n=tao('button','','Cập nhật ngay');n.onclick=()=>{n.textContent='Đang tải…';tai()};$('ngay').replaceChildren('Cập nhật lúc '+gio(Date.now()).slice(0,5)+' ',n);
+    const y=$('list').scrollTop;ds=j.ds;nhom(j.nhom);ve();$('list').scrollTop=y;const n=tao('button','','Cập nhật ngay');n.onclick=()=>{n.textContent='Đang tải…';tai()};$('ngay').replaceChildren('Cập nhật lúc '+gio(Date.now()).slice(0,5)+' ',n);
   }catch(e){if(!ds)bao('Chưa tải được danh sách. Trang sẽ tự thử lại sau ít phút.');else $('ngay').firstChild.textContent='Chưa cập nhật được, đang hiện số liệu cũ. '}
 }
 tai();setInterval(()=>{if(!document.hidden)tai()},60000);addEventListener('hashchange',tai);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
