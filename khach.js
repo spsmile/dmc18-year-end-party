@@ -101,7 +101,7 @@ window.KHACH={
 "nex"
 ],
 "4d8ae18749bba3d1": [
-"Ông Đào Việt Anh",
+"Bà Đào Việt Anh",
 "Tổng Giám đốc EIC",
 "nex"
 ],
