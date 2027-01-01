@@ -156,7 +156,7 @@ h1{color:#26358e;text-shadow:0 0 26px #fff,0 1px 0 #fff}h2{color:#26358e;text-sh
 .err{color:#b3122a}.note a{color:#26358e}
 #nhac{color:#26358e}
 #thu{position:fixed;z-index:6;right:78px;bottom:26px;padding:5px 12px;border-radius:99px;background:#26358e;color:#fff;font-size:12.5px;font-weight:600}
-@media(min-width:1025px){.bg{background:url(assets/nen-kinh-mo.jpg) 0 0/100% 100%}
+@media(min-width:1025px){.bg{background:#f8fafc}
 /* tòa nhà co theo cả chiều ngang lẫn chiều cao: đỉnh luôn nằm dưới logo, không bao giờ bị cắt */
 .bg img{inset:auto auto 0 0;width:min(100vw,calc((100svh - 128px)*3.08));height:auto;--ng:linear-gradient(90deg,#000 55%,transparent 97%);--dc:linear-gradient(transparent,#000 14%);-webkit-mask:var(--ng),var(--dc);-webkit-mask-composite:source-in;mask:var(--ng) intersect,var(--dc)}}
 @media(min-width:1341px) and (min-aspect-ratio:21/10){.page{padding-left:min(43.5%,calc((100svh - 128px)*1.33))}h1{font-size:min(3.9vw,7.4svh)!important}}
@@ -164,31 +164,21 @@ h1{color:#26358e;text-shadow:0 0 26px #fff,0 1px 0 #fff}h2{color:#26358e;text-sh
 @media(max-width:1024px){#thu{position:absolute;bottom:auto;right:auto;top:10px;left:10px;font-size:11px;padding:3px 9px}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(75vw 34vh at 12% 62%,#f3c27a57,transparent),radial-gradient(70vw 34vh at 96% 48%,#6d8af24d,transparent),radial-gradient(80vw 30vh at 88% 88%,#f0788b42,transparent),radial-gradient(60vw 26vh at 8% 98%,#8aa2f742,transparent)}body{background:none}.bg{height:125vw;background:none;-webkit-mask:linear-gradient(#000 66%,transparent 88%);mask:linear-gradient(#000 66%,transparent 88%)}.bg::after{display:none}.glass{border-radius:24px}.page{padding-top:min(90vw,66svh)}.brand{top:10px}.brand img{height:min(58px,15vw)}}
 
 .sm,.org,.it small,.prog span{font-weight:600}
-/* ===== KÍNH TRONG theo ảnh mẫu: cảnh thật mờ phía sau, kính không màu, viền trắng mảnh, chữ trắng ===== */
-:root{color-scheme:dark;--night:#4f6b89;--pale:#eaf2fa;--line:#ffffff66}
-body{color:#fff;text-shadow:0 1px 10px #1d314a66}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/nen-kinh-mo.jpg) 50% 50%/cover}
-.bg::after{background:none}
-.tag,h1,h2,.guest{color:#fff;text-shadow:0 2px 20px #1b304a73}.tag::before,.tag::after{background:linear-gradient(90deg,transparent,#fff)}
-.slogan,.bye,.note,#gift,.org,.it small{color:#f4f8fd;text-shadow:0 1px 10px #1d314a80}
-.guest.cho{color:transparent;text-shadow:none}.guest.cho::after{background:linear-gradient(90deg,transparent,#fff,transparent)}
-.glass,.ic,.ghost,#nhac{background:linear-gradient(140deg,#ffffff47,#ffffff14 38%,#ffffff0f 62%,#ffffff33);-webkit-backdrop-filter:blur(18px) saturate(1.25) brightness(1.08);backdrop-filter:blur(18px) saturate(1.25) brightness(1.08);box-shadow:inset 0 0 0 1px #ffffff80,inset 1px 1px 0 #ffffffd9,inset -1px -1px 0 #ffffff73,inset 0 0 18px #ffffff1f,0 20px 46px #12243a3d,0 2px 8px #12243a26}
+/* ===== NỀN TRẮNG LIỀN MẠCH + KÍNH TRONG: trời trong ảnh kéo thẳng sang phải, chỉ các thẻ chữ là kính ===== */
+:root{--night:#f0f3f6;--rong:min(100vw,calc((100svh - 128px)*3.08))}
+body::before{display:none}.bg::after{background:none}
+@media(min-width:1025px){.bg{background:url(assets/nen-trang-vien.png) 0 100%/100% calc(var(--rong)*.6505) no-repeat,#f8fafc}
+.bg img{width:var(--rong);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
+@media(max-width:1024px){html,body{background:#f0f3f6}.bg{background:#f0f3f6;-webkit-mask:none;mask:none}}
+.glass,.ic,.ghost,#nhac{background:linear-gradient(140deg,#ffffff7a,#ffffff14 34%,#dce7f51f 66%,#ffffff6b);-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7);box-shadow:inset 0 0 0 1.5px #ffffffeb,inset 2px 2px 1px #fff,inset -10px -10px 18px -10px #6f8dbd80,inset 10px 10px 18px -12px #8aa4cf66,0 0 0 1px #5a76a63d,0 22px 44px -12px #3b56873d,0 5px 14px #3b56871f}
 .glass::before{height:1px;left:9%;right:42%;top:0;border-radius:0;background:linear-gradient(90deg,transparent,#fff,transparent)}
-.ic,.ghost,#nhac{color:#fff}
-.main{background:linear-gradient(180deg,#e0304ae6,#b9112ae0);box-shadow:inset 0 0 0 1px #ffffff66,inset 1px 1px 0 #ffffffcc,0 14px 30px #7d0c1e59}
-.i,.i.red{border:0;color:#fff;background:linear-gradient(140deg,#ffffff59,#ffffff1f);box-shadow:inset 0 0 0 1px #ffffff73;border-radius:12px}
-.prog i{background:#fff;box-shadow:0 0 0 4px #ffffff33}.prog li+li i::before{background:#ffffff80}
-.foot .half+.half{border-color:#ffffff40}
-.opt{border-color:#ffffff73;background:#ffffff1f}.opt:hover{background:#ffffff38}.opt:has(:checked){background:#fff;border-color:#fff;color:#22386b;text-shadow:none}.opt:has(:focus-visible){outline-color:#fff}
-.step button{border-color:#ffffff73;background:#ffffff26}textarea{border-color:#ffffff73;background:#ffffff1f;color:#fff}
-.err{color:#ffe1e5}.note a{color:#fff}:focus-visible{outline-color:#fff}
-@media(min-width:1025px){.bg{background:none}.bg img{--ng:linear-gradient(90deg,#000 37%,#000c 40%,#0005 44%,transparent 51%)}}
-@media(min-width:1025px) and (max-aspect-ratio:3/2){.bg{background:linear-gradient(90deg,#DBEAFB 37%,#DBEAFBcc 40%,#DBEAFB55 44%,transparent 51%)}}
-@media(max-width:1024px){body::before{background-image:url(assets/nen-kinh-mo-doc.jpg)}.bg{-webkit-mask:linear-gradient(#000 66%,transparent 69.5%);mask:linear-gradient(#000 66%,transparent 69.5%)}}
+.ic,.ghost,#nhac{color:#26358e}
+.i,.i.red{border:0;border-radius:12px;background:linear-gradient(140deg,#ffffffb3,#dfe8f566);box-shadow:inset 0 0 0 1px #fff,inset -3px -3px 6px -3px #7f99c059,0 0 0 1px #5a76a624,0 4px 10px #3b568721}
+.prog span,.org,.it small,.sm{font-weight:600}
 </style>
 </head>
 <body>
-<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen-kinh2-doc.jpg"><img src="assets/nen-kinh2.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
+<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen-trang-doc.jpg"><img src="assets/nen-trang.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
 <canvas id="lua" aria-hidden="true"></canvas>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nhạc nền" title="Bật hoặc tắt nhạc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path class="song" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="tat" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
 <div class="brand"><img src="assets/logo-dmc18-mau.png" alt="DMC18"></div>
@@ -325,23 +315,23 @@ addEventListener('resize',vua);document.fonts?.ready.then(vua);new MutationObser
 const cv=document.getElementById('lua'),g=cv.getContext('2d'),nho=matchMedia('(max-width:1024px)'),N=34;let W,H,cu=0;
 const S=Array.from({length:N},(_,i)=>({v:i/(N-1)-.5,a:.2+.6*Math.random()**2,w:.6+1.1*Math.random()**2}));
 // mỗi dải: điểm đầu, hai điểm kéo, điểm cuối (tỉ lệ màn hình), độ rộng, lệch pha, ba màu
-const DAI=[[[.40,1.08],[.66,.98],[.70,.36],[1.06,.20],.17,0,['#ffffff','#dcebfa','#ffffff']],[[.60,1.10],[.80,.72],[.98,.95],[1.08,.02],.15,2.2,['#ffffff','#c9def3','#ffffff']]];
-const DAIM=[[[-.1,1.05],[.5,.98],[.35,.52],[1.12,.40],.15,0,['#ffffff','#dcebfa','#ffffff']],[[.2,1.1],[1.1,.85],[.5,.7],[1.1,.1],.1,2.2,['#ffffff','#c9def3','#ffffff']]];
+const DAI=[[[.40,1.08],[.66,.98],[.70,.36],[1.06,.20],.17,0,['#8fb0e6','#cfdcf2','#e39aa6']],[[.60,1.10],[.80,.72],[.98,.95],[1.08,.02],.15,2.2,['#a9c0ea','#dbe5f5','#9db7e6']]];
+const DAIM=[[[-.1,1.05],[.5,.98],[.35,.52],[1.12,.40],.15,0,['#8fb0e6','#cfdcf2','#e39aa6']],[[.2,1.1],[1.1,.85],[.5,.7],[1.1,.1],.1,2.2,['#a9c0ea','#dbe5f5','#9db7e6']]];
 const co=()=>{W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;ve(cu/1000)};
 // đặt lại mọi trạng thái mỗi khung: card đồ họa khởi động lại thì trình duyệt xóa sạch các thiết lập cũ
 function ve(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,cv.width,cv.height);g.globalCompositeOperation='source-over';const m=nho.matches,mo=m?Math.min(1,.12+scrollY/320):1;
   for(const [a,b,c,e,r,p,mau] of m?DAIM:DAI){const R=r*H,L=g.createLinearGradient(a[0]*W,a[1]*H,e[0]*W,e[1]*H);mau.forEach((x,i)=>L.addColorStop(i/2,x));g.strokeStyle=L;
     const tuyen=(v,xo)=>{const k1=Math.sin(t*.32+p),k2=Math.cos(t*.27+p*1.7),o1=v*R*(1+.5*k1),o2=v*R*(-1.1+.6*k2);g.beginPath();g.moveTo(a[0]*W+v*R*.9,a[1]*H);
       g.bezierCurveTo(b[0]*W+o1+k2*W*.014,b[1]*H+o1+k1*H*.03+xo,c[0]*W-o2+k1*W*.014,c[1]*H+o2+k2*H*.03+xo,e[0]*W,e[1]*H+v*R*1.3);g.stroke()};
-    g.globalAlpha=.10*mo;g.lineWidth=R*.5;tuyen(0,0);g.globalAlpha=.13*mo;g.lineWidth=R*.2;tuyen(0,0);
-    for(const q of S){g.globalAlpha=.8*q.a*mo*(.75+.25*Math.sin(t*.9+q.v*9+p));g.lineWidth=q.w;tuyen(q.v,0)}}
+    g.globalAlpha=.17*mo;g.lineWidth=R*.5;tuyen(0,0);g.globalAlpha=.22*mo;g.lineWidth=R*.2;tuyen(0,0);
+    for(const q of S){g.globalAlpha=1*q.a*mo*(.75+.25*Math.sin(t*.9+q.v*9+p));g.lineWidth=q.w;tuyen(q.v,0)}}
   g.globalAlpha=1}
 addEventListener('resize',co);co();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const f=t=>{if(t-cu>40){cu=t;ve(t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f)}
 else addEventListener('scroll',()=>ve(0),{passive:true});
 }
 { // ---------- Hoa giấy: rơi nhẹ; bung nhiều khi khách xác nhận tham dự ----------
-const cv=document.getElementById('phao'),g=cv.getContext('2d'),R=Math.random,MAU=['#ffffff','#f3dba6','#e2b65c','#ffffff','#e0455c','#d5e6f8'];let W,H,D=1,hat=[],cu=0,ke=0;
+const cv=document.getElementById('phao'),g=cv.getContext('2d'),R=Math.random,MAU=['#d9a441','#efc877','#c4152f','#26358e','#e9808f','#8ea2e6'];let W,H,D=1,hat=[],cu=0,ke=0;
 const co=()=>{D=Math.min(1.5,devicePixelRatio||1);const q=cv.getBoundingClientRect();W=q.width;H=q.height;cv.width=W*D;cv.height=H*D};
 const them=(x,y,vx,vy)=>hat.push({x,y,vx,vy,w:4+R()*5,h:6+R()*7,q:R()*6.3,vq:(R()-.5)*5,p:R()*6.3,vp:3+R()*4,m:MAU[R()*MAU.length|0],t:0});
 const ve=ms=>{requestAnimationFrame(ve);const dt=Math.min(.05,(ms-cu)/1000);if(dt<.02)return;cu=ms;
@@ -364,8 +354,8 @@ if(cr){const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg
     g.putImageData(d,0,0);const id=cu?.id||'kinh'+n++;cu?.f.remove();const f=document.createElementNS(NS,'filter');f.id=id;
     for(const [a,b] of Object.entries({x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'}))f.setAttribute(a,b);
     const th=(t,o)=>{const e=document.createElementNS(NS,t);for(const a in o)e.setAttribute(a,o[a]);f.append(e)};
-    th('feGaussianBlur',{in:'SourceGraphic',stdDeviation:8,result:'mo'});th('feImage',{href:c.toDataURL(),x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'ban'});th('feDisplacementMap',{in:'mo',in2:'ban',scale:110,xChannelSelector:'R',yChannelSelector:'G'});
-    sv.append(f);nho.set(el,{w,h,id,f});el.style.backdropFilter='url(#'+id+') blur(2px) saturate(1.25) brightness(1.08)'};
+    th('feGaussianBlur',{in:'SourceGraphic',stdDeviation:6,result:'mo'});th('feImage',{href:c.toDataURL(),x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'ban'});th('feDisplacementMap',{in:'mo',in2:'ban',scale:110,xChannelSelector:'R',yChannelSelector:'G'});
+    sv.append(f);nho.set(el,{w,h,id,f});el.style.backdropFilter='url(#'+id+') blur(1px) saturate(1.7)'};
   const ro=new ResizeObserver(L=>L.forEach(x=>lam(x.target)));const E=document.querySelectorAll('.glass,.ic,.ghost');E.forEach(e=>ro.observe(e));
   // máy yếu (dưới 30 hình mỗi giây): bỏ khúc xạ, giữ lớp mờ thường
   setTimeout(()=>{if(document.hidden)return;let k=0;const t0=performance.now(),d=()=>{k++;const t=performance.now()-t0;if(t<1500)return requestAnimationFrame(d);if(k/t*1000<30&&!/[?&]kinh/.test(location.search)){ro.disconnect();E.forEach(e=>e.style.backdropFilter='')}};requestAnimationFrame(d)},2500)}
