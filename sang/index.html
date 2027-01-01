@@ -135,30 +135,33 @@ textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px s
 /* ===== TÔNG SÁNG ===== */
 :root{color-scheme:light;--night:#f3f0ec;--navy:#1d2b6b;--pale:#4c5a80;--red:#c4152f;--line:#26358e38}
 body{color:var(--navy)}:focus-visible{outline-color:#26358e}
-.bg::after{background:linear-gradient(90deg,#fff0 34%,#ffffff52 62%,#ffffff80 100%)}
+.bg::after{background:radial-gradient(30vw 34vh at 60% 40%,#f3c27a52,transparent),radial-gradient(26vw 40vh at 93% 30%,#6d8af24d,transparent),radial-gradient(28vw 34vh at 84% 78%,#f0788b42,transparent),radial-gradient(24vw 32vh at 50% 86%,#8aa2f73d,transparent)}
 .brand{filter:drop-shadow(0 1px 10px #ffffffd9)}
 .tag{color:var(--red);text-shadow:0 0 22px #fff,0 1px 0 #fff}.tag::before,.tag::after{background:linear-gradient(90deg,transparent,#c4152f)}
 h1{color:#26358e;text-shadow:0 0 26px #fff,0 1px 0 #fff}h2{color:#26358e;text-shadow:0 0 20px #fff}
 .slogan,.bye,#gift,.org,.it small{color:#3b4a78}.slogan,.bye,.note{text-shadow:0 0 12px #fff,0 0 4px #fff}
-.glass{border-color:#ffffffe6;background:linear-gradient(135deg,#ffffffd1,#ffffffa6 50%,#ffffffb8);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 14px 38px #2b3a7a24,0 2px 6px #2b3a7a12,inset 0 1px #fff}
-.glass::before,.glass::after{background:linear-gradient(90deg,transparent,#c4152f 35%,#e8b45a 50%,#26358e 68%,transparent);filter:none}
+/* kính lỏng: trong, mờ sâu, viền bắt sáng; Chrome, Edge có thêm khúc xạ ở mép (xem đoạn mã "Kính lỏng") */
+.glass,.ic,.ghost,#nhac{border:0;background:linear-gradient(135deg,#ffffff8c,#ffffff38 42%,#ffffff4d 70%,#ffffff80);-webkit-backdrop-filter:blur(28px) saturate(1.55) brightness(1.06);backdrop-filter:blur(28px) saturate(1.55) brightness(1.06);box-shadow:inset 0 0 0 1px #ffffff73,inset 1.5px 1.5px 1px #fff,inset -1.5px -1.5px 1px #ffffffd9,inset 0 0 22px #ffffff80,inset 0 -14px 26px #ffffff40,0 18px 44px #27366f2e,0 3px 10px #27366f1a}
+.glass{border-radius:28px}
+.glass::before{top:0;left:0;width:auto;right:0;height:46%;border-radius:28px 28px 60% 60%/28px 28px 26px 26px;background:linear-gradient(#ffffff73,#fff0);filter:none}.glass::after{display:none}
+.glass>*{position:relative}
 .guest{color:#26358e}.guest.cho{color:transparent}.guest.cho::after{background:linear-gradient(90deg,transparent,#26358e,transparent)}
-.main{border-color:#c4152f;background:linear-gradient(180deg,#dc2440,#b9112a);box-shadow:0 10px 26px #c4152f47,inset 0 1px #ffffff59}
-.ic{background:#ffffffd1;color:#26358e;border-color:#26358e40;box-shadow:0 4px 14px #2b3a7a1a}.ic:hover{background:#fff}
+.main{border:0;background:linear-gradient(180deg,#e5304bf0,#b9112aeb);box-shadow:0 14px 30px #c4152f59,inset 1.5px 1.5px 1px #ffffffb3,inset -1px -1px 1px #ffffff80,inset 0 10px 16px #ffffff40}
+.ic{color:#26358e;font-weight:600}.ic:hover,.ghost:hover,#nhac:hover{filter:brightness(1.05)}
 .i{background:#26358e12;border-color:#26358e33;color:#26358e}.i.red{background:#c4152f14;border-color:#c4152f59;color:#c4152f}
 .prog i{background:#c4152f;box-shadow:0 0 0 4px #c4152f1f}.prog li+li i::before{background:#c4152f59}
 .foot .half+.half{border-color:#26358e2e}
-.opt{border-color:#26358e4d;background:#ffffff99}.opt:hover{background:#fff}.opt:has(:checked){background:#26358e;border-color:#26358e;color:#fff}.opt:has(:focus-visible){outline-color:#26358e}
+.opt{border-color:#26358e33;background:#ffffff80;border-radius:16px}.opt:hover{background:#fff}.opt:has(:checked){background:#26358e;border-color:#26358e;color:#fff}.opt:has(:focus-visible){outline-color:#26358e}
 .step button{border-color:#26358e4d;background:#fff}textarea{border-color:#26358e4d;background:#fffc}
-.ghost{border-color:#26358e59;background:#ffffffb3}.ghost:hover{background:#fff}.err{color:#b3122a}.note a{color:#26358e}
-#nhac{border-color:#26358e40;background:#ffffffe0;color:#26358e;box-shadow:0 6px 20px #2b3a7a33}#nhac:hover{background:#fff}
+.err{color:#b3122a}.note a{color:#26358e}
+#nhac{color:#26358e}
 #thu{position:fixed;z-index:6;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:#26358e;color:#fff;font-size:12.5px;font-weight:600}
 @media(min-width:1025px){.bg{background:url(assets/nen-sang3-mo.jpg) 0 0/100% 100%}
 /* tòa nhà co theo cả chiều ngang lẫn chiều cao: đỉnh luôn nằm dưới logo, không bao giờ bị cắt */
 .bg img{inset:auto auto 0 0;width:min(100vw,calc((100svh - 128px)*2.56));height:auto;--ng:linear-gradient(90deg,#000 55%,transparent 97%);--dc:linear-gradient(transparent,#000 14%);-webkit-mask:var(--ng),var(--dc);-webkit-mask-composite:source-in;mask:var(--ng) intersect,var(--dc)}}
 @media(min-width:1341px) and (min-aspect-ratio:21/10){.page{padding-left:min(43.5%,calc((100svh - 128px)*1.12))}h1{font-size:min(3.9vw,7.4svh)!important}}
 @media(min-width:1025px) and (max-width:1340px){.page{padding-left:41.5%!important;padding-right:16px}.prog li{grid-template-columns:96px 18px minmax(0,1fr)!important;font-size:14px!important}.half{padding-inline:14px!important}h1{font-size:4.2vw!important}}
-@media(max-width:1024px){#thu{position:absolute;bottom:auto;top:10px;left:10px;font-size:11px;padding:3px 9px}.bg{height:125vw}.bg::after{display:none}.page{padding-top:min(90vw,66svh)}.brand{top:10px}.brand img{height:min(58px,15vw)}}
+@media(max-width:1024px){#thu{position:absolute;bottom:auto;top:10px;left:10px;font-size:11px;padding:3px 9px}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(75vw 34vh at 12% 62%,#f3c27a57,transparent),radial-gradient(70vw 34vh at 96% 48%,#6d8af24d,transparent),radial-gradient(80vw 30vh at 88% 88%,#f0788b42,transparent),radial-gradient(60vw 26vh at 8% 98%,#8aa2f742,transparent)}body{background:none}.bg{height:125vw;background:none;-webkit-mask:linear-gradient(#000 66%,transparent 88%);mask:linear-gradient(#000 66%,transparent 88%)}.bg::after{display:none}.glass{border-radius:24px}.page{padding-top:min(90vw,66svh)}.brand{top:10px}.brand img{height:min(58px,15vw)}}
 </style>
 </head>
 <body>
@@ -307,8 +310,8 @@ function ve(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,cv.wi
   for(const [a,b,c,e,r,p,mau] of m?DAIM:DAI){const R=r*H,L=g.createLinearGradient(a[0]*W,a[1]*H,e[0]*W,e[1]*H);mau.forEach((x,i)=>L.addColorStop(i/2,x));g.strokeStyle=L;
     const tuyen=(v,xo)=>{const k1=Math.sin(t*.32+p),k2=Math.cos(t*.27+p*1.7),o1=v*R*(1+.5*k1),o2=v*R*(-1.1+.6*k2);g.beginPath();g.moveTo(a[0]*W+v*R*.9,a[1]*H);
       g.bezierCurveTo(b[0]*W+o1+k2*W*.014,b[1]*H+o1+k1*H*.03+xo,c[0]*W-o2+k1*W*.014,c[1]*H+o2+k2*H*.03+xo,e[0]*W,e[1]*H+v*R*1.3);g.stroke()};
-    g.globalAlpha=.035*mo;g.lineWidth=R*.5;tuyen(0,0);g.globalAlpha=.05*mo;g.lineWidth=R*.2;tuyen(0,0);
-    for(const q of S){g.globalAlpha=.55*q.a*mo*(.75+.25*Math.sin(t*.9+q.v*9+p));g.lineWidth=q.w;tuyen(q.v,0)}}
+    g.globalAlpha=.10*mo;g.lineWidth=R*.5;tuyen(0,0);g.globalAlpha=.13*mo;g.lineWidth=R*.2;tuyen(0,0);
+    for(const q of S){g.globalAlpha=.8*q.a*mo*(.75+.25*Math.sin(t*.9+q.v*9+p));g.lineWidth=q.w;tuyen(q.v,0)}}
   g.globalAlpha=1}
 addEventListener('resize',co);co();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const f=t=>{if(t-cu>40){cu=t;ve(t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -326,6 +329,23 @@ const ve=ms=>{requestAnimationFrame(ve);const dt=Math.min(.05,(ms-cu)/1000);if(d
   hat=hat.filter(h=>h.y<H+20)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('resize',co);co();for(let i=0;i<18;i++)them(R()*W,R()*H*.7,0,40);requestAnimationFrame(t=>{cu=t;ve(t)});
   window.banPhao=()=>{for(const x of[.08,.5,.92])for(let i=0;i<46;i++)them(x*W,H*.72,(R()-.5)*W*.5,-H*(.5+R()*.75))}}
+}
+{ // ---------- Kính lỏng: bẻ cong cảnh phía sau ở mép thẻ (chỉ Chrome, Edge; máy khác giữ lớp mờ) ----------
+const cr=navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium')&&!navigator.userAgentData.mobile;
+if(cr){const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('width',0);sv.setAttribute('height',0);sv.style.cssText='position:absolute';document.body.append(sv);let n=0;const nho=new WeakMap();
+  const lam=el=>{const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;const cu=nho.get(el);if(cu&&cu.w===w&&cu.h===h)return;
+    const bk=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||24,w/2,h/2),vien=Math.min(26,h/2.2),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),d=g.createImageData(w,h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const px=x+.5-w/2,py=y+.5-h/2,qx=Math.abs(px)-w/2+bk,qy=Math.abs(py)-h/2+bk,mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my),s=-(l+Math.min(Math.max(qx,qy),0)-bk);
+      let nx=0,ny=0;if(l>0){nx=mx/l;ny=my/l}else if(qx>qy)nx=1;else ny=1;nx*=Math.sign(px);ny*=Math.sign(py);const k=s<vien?(1-Math.max(0,s)/vien)**2:0,i=(y*w+x)*4;
+      d.data[i]=128-nx*k*127;d.data[i+1]=128-ny*k*127;d.data[i+2]=128;d.data[i+3]=255}
+    g.putImageData(d,0,0);const id=cu?.id||'kinh'+n++;cu?.f.remove();const f=document.createElementNS(NS,'filter');f.id=id;
+    for(const [a,b] of Object.entries({x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'}))f.setAttribute(a,b);
+    const th=(t,o)=>{const e=document.createElementNS(NS,t);for(const a in o)e.setAttribute(a,o[a]);f.append(e)};
+    th('feGaussianBlur',{in:'SourceGraphic',stdDeviation:15,result:'mo'});th('feImage',{href:c.toDataURL(),x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'ban'});th('feDisplacementMap',{in:'mo',in2:'ban',scale:90,xChannelSelector:'R',yChannelSelector:'G'});
+    sv.append(f);nho.set(el,{w,h,id,f});el.style.backdropFilter='url(#'+id+') blur(3px) saturate(1.55) brightness(1.06)'};
+  const ro=new ResizeObserver(L=>L.forEach(x=>lam(x.target)));const E=document.querySelectorAll('.glass,.ic,.ghost');E.forEach(e=>ro.observe(e));
+  // máy yếu (dưới 30 hình mỗi giây): bỏ khúc xạ, giữ lớp mờ thường
+  setTimeout(()=>{if(document.hidden)return;let k=0;const t0=performance.now(),d=()=>{k++;const t=performance.now()-t0;if(t<1500)return requestAnimationFrame(d);if(k/t*1000<30&&!/[?&]kinh/.test(location.search)){ro.disconnect();E.forEach(e=>e.style.backdropFilter='')}};requestAnimationFrame(d)},2500)}
 }
 if(window.EVENT.music){ // ---------- Nhạc nền: trình duyệt chỉ cho phát sau lần chạm đầu tiên ----------
 // Loa mặc định BẬT cho mọi link: thử phát ngay khi mở; trình duyệt chặn thì phát ở lần chạm, bấm phím đầu tiên bất kỳ.
