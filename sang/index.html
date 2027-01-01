@@ -153,13 +153,16 @@ h1{color:#26358e;text-shadow:0 0 26px #fff,0 1px 0 #fff}h2{color:#26358e;text-sh
 .ghost{border-color:#26358e59;background:#ffffffb3}.ghost:hover{background:#fff}.err{color:#b3122a}.note a{color:#26358e}
 #nhac{border-color:#26358e40;background:#ffffffe0;color:#26358e;box-shadow:0 6px 20px #2b3a7a33}#nhac:hover{background:#fff}
 #thu{position:fixed;z-index:6;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:#26358e;color:#fff;font-size:12.5px;font-weight:600}
-@media(min-width:1025px){.bg img{object-position:0 100%}}
+@media(min-width:1025px){.bg{background:url(assets/nen-sang3-mo.jpg) 0 0/100% 100%}
+/* tòa nhà co theo cả chiều ngang lẫn chiều cao: đỉnh luôn nằm dưới logo, không bao giờ bị cắt */
+.bg img{inset:auto auto 0 0;width:min(100vw,calc((100svh - 128px)*2.56));height:auto;--ng:linear-gradient(90deg,#000 55%,transparent 97%);--dc:linear-gradient(transparent,#000 14%);-webkit-mask:var(--ng),var(--dc);-webkit-mask-composite:source-in;mask:var(--ng) intersect,var(--dc)}}
+@media(min-width:1341px) and (min-aspect-ratio:21/10){.page{padding-left:min(43.5%,calc((100svh - 128px)*1.12))}h1{font-size:min(3.9vw,7.4svh)!important}}
 @media(min-width:1025px) and (max-width:1340px){.page{padding-left:41.5%!important;padding-right:16px}.prog li{grid-template-columns:96px 18px minmax(0,1fr)!important;font-size:14px!important}.half{padding-inline:14px!important}h1{font-size:4.2vw!important}}
 @media(max-width:1024px){#thu{position:absolute;bottom:auto;top:10px;left:10px;font-size:11px;padding:3px 9px}.bg{height:125vw}.bg::after{display:none}.page{padding-top:min(90vw,66svh)}.brand{top:10px}.brand img{height:min(58px,15vw)}}
 </style>
 </head>
 <body>
-<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen-sang-doc.jpg"><img src="assets/nen-sang.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
+<div class="bg"><picture><source media="(max-width:1024px)" srcset="assets/nen-sang3-doc.jpg"><img src="assets/nen-sang3.jpg" alt=""></picture><canvas id="phao" aria-hidden="true"></canvas></div>
 <canvas id="lua" aria-hidden="true"></canvas>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nhạc nền" title="Bật hoặc tắt nhạc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path class="song" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="tat" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
 <div class="brand"><img src="assets/logo-dmc18-mau.png" alt="DMC18"></div>
