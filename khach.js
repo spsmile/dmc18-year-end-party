@@ -1,11 +1,11 @@
 window.KHACH={
 "63c0195f5b85ea92": [
 "Ông Phạm Xuân Vinh",
-"Công ty TNHH MTV Xây dựng Technocom"
+"Giám đốc Công ty TNHH MTV Xây dựng Technocom"
 ],
 "c02f796d74770b83": [
 "Ông Kiều Mạnh Hà",
-"Công ty Cổ phần Tư vấn Đầu tư Phát triển Thăng Long"
+"Giám đốc Công ty Cổ phần Tư vấn Đầu tư Phát triển Thăng Long"
 ],
 "65fe2ca784bcdd9f": [
 "Ông Lưu Đình Phương",
@@ -45,7 +45,7 @@ window.KHACH={
 ],
 "bc39b8a98c837b15": [
 "Ông Nguyễn Văn Tuyền",
-"Công ty CP Tư vấn và Xây dựng Địa Lợi"
+"Giám đốc Công ty CP Tư vấn và Xây dựng Địa Lợi"
 ],
 "4ca48992d0ae4beb": [
 "Ông Nguyễn Văn Chiến",
@@ -69,7 +69,7 @@ window.KHACH={
 ],
 "bc9c97b8901807a8": [
 "Bà Phan Thị Thanh Thùy",
-"Công ty CP Xây dựng Thùy Phan"
+"Giám đốc Công ty CP Xây dựng Thùy Phan"
 ],
 "ad996a0fe750c30d": [
 "Anh Tiến",
@@ -81,7 +81,7 @@ window.KHACH={
 ],
 "28a5b46f27abbfd3": [
 "Nguyễn Hồng Chuyên",
-"Công ty TNHH Sở hữu trí tuệ Davilaw"
+"Tổng Giám đốc Công ty TNHH Sở hữu trí tuệ Davilaw"
 ],
 "0a15c9185411d3f8": [
 "Bà Vũ Thanh Hiền",
